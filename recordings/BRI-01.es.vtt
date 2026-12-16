@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+El técnico ve incidencias resueltas. Busca dos condiciones en la fórmula.
+
+00:00:16.000 --> 00:00:25.000
+El estado y la asignación al técnico se comprueban por separado.
+
+00:00:38.000 --> 00:00:47.000
+En OnOpenPage busca una asignación de User ID Filter antes de CalcFields.
+
+00:01:09.000 --> 00:01:18.000
+La primera búsqueda no encuentra una regla para el valor efectivo del filtro.
+
+00:01:21.000 --> 00:01:30.000
+La segunda pregunta se limita a DataClassification.
+
+00:01:36.000 --> 00:01:45.000
+La guía explica la clasificación. Queda comparar las sesiones de David y Bob.
