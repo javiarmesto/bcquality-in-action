@@ -10,10 +10,10 @@ El estado y la asignación al técnico se comprueban por separado.
 En OnOpenPage busca una asignación de User ID Filter antes de CalcFields.
 
 00:01:09.000 --> 00:01:18.000
-La primera búsqueda no encuentra una regla para el valor efectivo del filtro.
+Busca qué parte del diagnóstico queda sin comprobar. Dos cifras iguales podrían representar incidencias distintas.
 
 00:01:21.000 --> 00:01:30.000
-La segunda pregunta se limita a DataClassification.
+La consulta se acota a la clasificación. ¿Qué puede responder una guía de Privacy?
 
 00:01:36.000 --> 00:01:45.000
-La guía explica la clasificación. Queda comparar las sesiones de David y Bob.
+La cita respalda SystemMetadata. No identifica al usuario. Falta ver los IDs reales en ambas sesiones.

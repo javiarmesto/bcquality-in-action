@@ -9,11 +9,11 @@ Ask for a location, an applicable rule and an alternative for the author.
 00:00:19.000 --> 00:00:28.000
 CustomerContent classifies the data. The article recommends IsolatedStorage.
 
-00:00:32.000 --> 00:00:39.000
+00:00:32.000 --> 00:00:41.000
 The agent assumes a global table. What evidence supports that?
 
-00:00:39.000 --> 00:00:48.000
-Javier supplies BC 29 symbol evidence and the default for DataPerCompany.
+00:00:45.000 --> 00:00:53.000
+The presenter supplies BC 29 symbol evidence and the default for DataPerCompany.
 
-00:00:51.000 --> 00:01:00.000
-The agent corrects the scope. The proposed storage location remains a concern.
+00:00:53.000 --> 00:01:02.000
+The agent revises its claim. The table is per company. The scope of the key remains open.

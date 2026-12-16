@@ -9,11 +9,11 @@ Pide ubicación, regla aplicable y una alternativa para el autor.
 00:00:19.000 --> 00:00:28.000
 CustomerContent clasifica el dato. La guía recomienda IsolatedStorage.
 
-00:00:32.000 --> 00:00:39.000
+00:00:32.000 --> 00:00:41.000
 El agente da por hecho que la tabla es global. ¿Qué lo demuestra?
 
-00:00:39.000 --> 00:00:48.000
-Javier aporta los símbolos de BC 29 y el valor por defecto de DataPerCompany.
+00:00:45.000 --> 00:00:53.000
+El ponente aporta los símbolos de BC 29 y el valor predeterminado de DataPerCompany.
 
-00:00:51.000 --> 00:01:00.000
-Rectifica el alcance. La ubicación propuesta sigue siendo el problema.
+00:00:53.000 --> 00:01:02.000
+El agente rectifica. La tabla es por empresa. Sigue pendiente decidir el ámbito de la clave.

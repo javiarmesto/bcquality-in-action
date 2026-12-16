@@ -1,4 +1,3 @@
-// Seconds in the original Copilot CLI recordings. Explanatory cues, not transcripts.
 module.exports = {
   '01': [
     [
@@ -18,18 +17,18 @@ module.exports = {
     ],
     [
       69,
-      'La primera búsqueda no encuentra una regla para el valor efectivo del filtro.',
-      'The first search finds no rule for the actual filter value in this session.',
+      'Busca qué parte del diagnóstico queda sin comprobar. Dos cifras iguales podrían representar incidencias distintas.',
+      'Look for the unverified claim. Identical counts could represent different incidents.',
     ],
     [
       81,
-      'La segunda pregunta se limita a DataClassification.',
-      'The follow-up asks specifically about DataClassification.',
+      'La consulta se acota a la clasificación. ¿Qué puede responder una guía de Privacy?',
+      'The next question narrows the scope to classification. What can Privacy guidance answer?',
     ],
     [
       96,
-      'La guía explica la clasificación. Queda comparar las sesiones de David y Bob.',
-      'The article explains classification. Comparing David’s and Bob’s sessions is still pending.',
+      'La cita respalda SystemMetadata. No identifica al usuario. Falta ver los IDs reales en ambas sesiones.',
+      'The citation supports SystemMetadata. It cannot identify the user. Compare the actual record IDs in both sessions.',
     ],
   ],
   '02': [
@@ -50,18 +49,18 @@ module.exports = {
     ],
     [
       47,
-      'SubPageLink ya relaciona el panel con la incidencia.',
-      'SubPageLink already ties the pane to the current incident.',
+      'El agente está leyendo el proyecto. Distingue la ficha actual del diálogo que solo existe en el plan.',
+      'The agent is reading project files. Distinguish the existing card from the proposed dialog.',
     ],
     [
-      79,
-      'Compara las filas originales tras cancelar. Un recuento idéntico puede ocultar cambios.',
-      'Compare the original rows after cancellation. Equal counts can hide edits.',
+      78,
+      'SubPageLink ya filtra los comentarios. El paso 4 solo prueba Aceptar. ¿Qué pasaría al cancelar?',
+      'SubPageLink already filters the comments. Step 4 tests only OK. What happens on Cancel?',
     ],
     [
-      84,
-      'El informe es parcial. El agente leyó parte del contrato y no ejecutó la prueba.',
-      'The report is partial. The agent read part of the role instructions and did not run the test.',
+      85,
+      'El agente declara una revisión parcial. Comprueba qué ha leído y qué pruebas no ha ejecutado.',
+      'The agent reports a partial review. Check what it read and which tests it did not run.',
     ],
   ],
   '03': [
@@ -86,14 +85,14 @@ module.exports = {
       'The agent assumes a global table. What evidence supports that?',
     ],
     [
-      39,
-      'Javier aporta los símbolos de BC 29 y el valor por defecto de DataPerCompany.',
-      'Javier supplies BC 29 symbol evidence and the default for DataPerCompany.',
+      45,
+      'El ponente aporta los símbolos de BC 29 y el valor predeterminado de DataPerCompany.',
+      'The presenter supplies BC 29 symbol evidence and the default for DataPerCompany.',
     ],
     [
-      51,
-      'Rectifica el alcance. La ubicación propuesta sigue siendo el problema.',
-      'The agent corrects the scope. The proposed storage location remains a concern.',
+      53,
+      'El agente rectifica. La tabla es por empresa. Sigue pendiente decidir el ámbito de la clave.',
+      'The agent revises its claim. The table is per company. The scope of the key remains open.',
     ],
   ],
   '04-A': [
@@ -119,8 +118,13 @@ module.exports = {
     ],
     [
       84,
-      'Propuesta de prueba. Bob lo intenta primero y Carmen después.',
-      'Proposed test. Bob tries first, then Carmen. Neither attempt has been run.',
+      'El resumen mezcla la asignación actual con el futuro relevo. ¿Existe hoy una operación de aceptación?',
+      'The summary mixes current assignment with the proposed handover. Does an acceptance operation exist today?',
+    ],
+    [
+      93,
+      'Rectificación. AssignIncident comprueba el destino. Autorizar a quien acepta forma parte de la propuesta.',
+      'Correction. AssignIncident checks the target. Authorising the person accepting is a proposed change.',
     ],
   ],
   '04-B': [
@@ -136,8 +140,13 @@ module.exports = {
     ],
     [
       37,
-      'Una única aceptación válida. ¿Qué debe ver la otra sesión?',
-      'Only one acceptance should succeed. What should the other session see?',
+      'Mientras lee el proyecto, piensa qué pasaría si las dos sesiones vieran el estado Pendiente.',
+      'While the agent reads the project, consider what happens if both sessions see Pending.',
+    ],
+    [
+      51,
+      'El diseño propone una petición abierta. ¿Qué debe comprobar la segunda sesión al confirmar?',
+      'The design introduces an open request. What should the second session check on confirmation?',
     ],
     [
       60,

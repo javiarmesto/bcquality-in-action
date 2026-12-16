@@ -6,6 +6,7 @@ Files
 - labs/en/04-feature/ticket.md
 - app/src/Logic/BRIIncidentManagement.Codeunit.al
 - app/src/DataModel/BRISupportTechnician.Table.al
+- app/src/DataModel/BRIIncident.Table.al
 
 For this design use only this variant. A · Only Carmen may accept. Use the ticket as the requirement. Read AssignIncident and BRI Support Technician. Separate current and proposed behaviour. Explain the accepting user’s identity, state transition, history and a two-session test. List decisions for the team and supporting sources. Do not implement or generate files.
 

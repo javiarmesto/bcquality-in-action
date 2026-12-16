@@ -4,7 +4,7 @@
 
 BCQuality es un proyecto abierto de Microsoft que reúne conocimiento sobre el desarrollo en Business Central e instrucciones reutilizables para aplicarlo. Un equipo puede decidir con la misma referencia si una corrección tiene sentido, incluso cuando cambia de asistente.
 
-Imagina una revisión. Alguien pide añadir DataClassification a un FlowField. El campo se calcula al leerlo. La [regla de privacidad](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/privacy/flowfield-flowfilter-classification-systemmetadata.md) indica que la plataforma clasifica automáticamente los FlowFields y FlowFilters como SystemMetadata. Abre el objeto y comprueba su FieldClass antes de pedir el cambio. Todavía queda revisar la clasificación de los datos almacenados que alimentan el cálculo.
+Imagina una revisión. Alguien pide añadir DataClassification a un FlowField. Es un campo calculado. En Barista, la fórmula de uno de esos campos cuenta incidencias. La [regla de privacidad](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/privacy/flowfield-flowfilter-classification-systemmetadata.md) indica que la plataforma clasifica automáticamente los FlowFields y FlowFilters como SystemMetadata. Abre el objeto y comprueba su FieldClass antes de pedir el cambio. Todavía queda revisar la clasificación de los datos almacenados que alimentan el cálculo.
 
 ## Quién hace qué
 
@@ -23,7 +23,7 @@ flowchart LR
  F --> G
 ```
 
-Entry dirige la tarea. READ describe cómo interpretar los artículos, DO cómo aplicar las reglas y WRITE cómo redactar conocimiento. El índice knowledge-index.json ayuda a buscar por metadatos. Para justificar una afirmación hay que leer el texto. En los ensayos de solo lectura hubo búsquedas por carpetas. Si el informe es parcial, pregunta qué fuentes faltaron.
+Entry dirige la tarea. READ describe cómo interpretar los artículos, DO cómo aplicar las reglas y WRITE cómo redactar conocimiento. El índice knowledge-index.json ayuda a buscar por metadatos. Para justificar una afirmación hay que leer el texto. En la grabación, cuando faltó el índice, el agente buscó directamente en las carpetas. Si el informe es parcial, pregunta qué fuentes faltaron.
 
 Una **capa** identifica la procedencia. Microsoft contiene guías de su equipo, Community recoge aportaciones y Custom permite incorporar criterios propios. Un **dominio** agrupa temas. Privacy, Security y Testing son técnicos. Inventory y Finance se ocupan de procesos funcionales. Son dos formas de orientarte. La misma fórmula puede merecer una consulta sobre privacidad y otra sobre rendimiento.
 

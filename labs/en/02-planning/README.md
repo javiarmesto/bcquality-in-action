@@ -2,19 +2,26 @@
 
 # BRI-02 · Would you approve this plan?
 
-The developer included a functional test. Read it before opening the requirement. What faulty implementation could pass it?
+How would you spot a flaw in a dialog before anyone builds it?
 
 ## Challenge a plan
 
 [al-plan-guidance](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/al-plan-guidance/SKILL.md) · 20 min · Testing
 
-al-plan-guidance (preview in this workshop) starts with an existing development plan. It looks up applicable practices and proposes constraints, risks and tests. A constraint states what must hold. A test describes how to detect a violation. Preserve the original draft.
+al-plan-guidance reviews a written plan before development. It is a preview in this workshop. Match each requirement to an observable check. A constraint describes what must hold. A test describes how to detect a violation.
 
 **Existing plan → Requirement and guidance → Constraint and test**
 
 ## Guided demo
 
-Add Comment currently displays a message. The draft proposes a dialog. Read step 4, decide whether to approve it, then open the ticket. Imagine a user typing a note and choosing Cancel.
+In Barista, Add Comment just shows a message. The plan would let a technician enter a note, save it with OK or discard it with Cancel. Step 4 is the entire functional test proposed for this change.
+
+The Testing article recommends checking the outcome of an action. The ticket defines the outcome that matters. SubPageLink filters visible notes. AddComment receives the incident to write to. A correctly filtered pane cannot guarantee a correctly targeted write.
+
+**Before watching** · Watch for two separate questions. What does the card already do? What behaviour did the author forget to test?
+
+- BRI-02 · 01:20 · Which action is missing from step 4?
+- BRI-02 · 01:26 · What limit does the agent report?
 
 [1 · Plan](plan.md) → [Ticket](ticket.md)
 
@@ -22,6 +29,8 @@ Add Comment currently displays a message. The draft proposes a dialog. Read step
 - [BRIIncidentCard.Page.al · L207–226](../../../app/src/Pages/BRIIncidentCard.Page.al#L207-L226)
 - [BRIIncidentManagement.Codeunit.al · L52–55](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L52-L55)
 - [BRIIncidentComment.Table.al · L43–43](../../../app/src/DataModel/BRIIncidentComment.Table.al#L43-L43)
+- [BRIIncidentManagement.Codeunit.al · L85–97](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L85-L97)
+- [BRIIncidentComment.Table.al · L46–50](../../../app/src/DataModel/BRIIncidentComment.Table.al#L46-L50)
 - [Reference article](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/testing/ui-handlers-in-tests.md)
 
 - [Prompt](prompt.txt) · [Copilot CLI · MP4](../../../recordings/BRI-02.mp4) · [VTT](../../../recordings/BRI-02.en.vtt)
@@ -30,26 +39,35 @@ Inspect the files in order. Use the prompt in a fresh session or follow the Span
 
 <details><summary>What happened in the recorded run</summary>
 
-The agent found SubPageLink on the card. The link already exists. The report was partial. The agent disclosed reading only the first 140 lines of the architect instructions. The cancellation test was proposed only.
+The agent finds the existing link and flags the missing Cancel test. It reports partial coverage, having read only part of the architect instructions. The dialog is still a proposal. Saving on Cancel is a possible defect this test would miss.
 
 </details>
 
-## Checkpoint
+## From demo to exercise
 
-What can happen with the current test?
+The plan checks that a confirmed note is visible. There are two paths in AL. SubPageLink connects the comments pane to the card. AddComment receives the record for the write. Investigate what might fail even with a correctly configured pane.
 
-- A. It could pass even if Cancel saved another note.
-- B. It proves all earlier comments are unchanged.
+What does SubPageLink control on the card?
+
+- A. Which comments appear when the incident opens.
+- B. Which incident will always receive a new note.
 
 ## Your exercise
 
-The same customer opens two incidents. Adding a note to the first must leave the second history untouched. A colleague suggests checking only the total number of comments.
+The same customer has two incidents. Enter “A seal is missing” in I1. The history of I2 must stay intact. Start each test from these fictional rows. Both have type User and the times refer to the same date.
 
-1. Start with incidents I1 and I2, each with a note. Record the keys, text, type, author and timestamp.
-2. Construct a counterexample with the expected total count and a note on the wrong incident.
-3. Write step 5 of the plan to catch the problem on both OK and Cancel. Specify what to compare after reopening both cards.
+| Incident | Line | Original note | Author | Time |
+| --- | --- | --- | --- | --- |
+| I1 | 10000 | Call | Ana | 09:00 |
+| I2 | 10000 | Inspection | Luis | 09:05 |
+
+1. Identify each row by Incident No. and Line No. Why can both rows have the same line number?
+2. Imagine a defect that leaves three rows in total after confirmation but writes the new note to the wrong incident.
+3. Add step 5 to the plan. Check OK and Cancel separately. After reopening both cards, which keys, types, texts, dates and authors will you compare?
 
 **Deliverable** · One constraint and two Given / When / Then tests. Leave the dialog unimplemented.
+
+**Go further** · Deleting an old note and inserting a new one on Cancel preserves the total. Which comparison would detect that even if the line number were reused?
 
 Before opening the solution, work on paper or copy [worksheet.md](worksheet.md).
 

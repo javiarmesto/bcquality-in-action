@@ -134,9 +134,24 @@ function start() {
   );
   const total = labs.filter((l) => state[l.id]?.done).length;
   const next = labs.findIndex((a) => !state[a.id]?.done) + 1 || 1;
-  const intro = glossary ? '<section class="directory"><h1>'+t('Laboratorios de Barista','Barista labs')+'</h1><p>'+t('Elige un laboratorio o sigue la ruta completa.','Choose a lab or follow the full path.')+' '+total+'/4 · '+t('70 minutos a tu ritmo','70 minutes, self-paced')+'</p><a class="btn primary" href="'+url(next)+'">'+(total && total < 4 ? t('Continuar', 'Continue') : t('Empezar el taller', 'Start the workshop'))+' →</a></section>' : cover(stars);
+  const intro = glossary
+    ? '<section class="directory"><h1>' +
+      t('Laboratorios de Barista', 'Barista labs') +
+      '</h1><p>' +
+      t('Elige un laboratorio o sigue la ruta completa.', 'Choose a lab or follow the full path.') +
+      ' ' +
+      total +
+      '/4 · ' +
+      t('70 minutos a tu ritmo', '70 minutes, self-paced') +
+      '</p><a class="btn primary" href="' +
+      url(next) +
+      '">' +
+      (total && total < 4 ? t('Continuar', 'Continue') : t('Empezar el taller', 'Start the workshop')) +
+      ' →</a></section>'
+    : cover(stars);
   return (
-    intro+'<div class="home"><section><h2>' +
+    intro +
+    '<div class="home"><section><h2>' +
     t('Antes de empezar', 'Before you start') +
     '</h2>' +
     theory
@@ -159,7 +174,8 @@ function start() {
       'La cuarta skill es experimental. En cada parada encontrarás un ejercicio diferente de la demo.',
       'The fourth skill is experimental. Each exercise goes beyond the recorded demo.',
     ) +
-    '</p></section></div>'+byline()
+    '</p></section></div>' +
+    byline()
   );
 }
 function file(r, open = false) {
@@ -197,7 +213,15 @@ function options(l) {
         l.variants
           .map(
             (v, k) =>
-              '<button data-variant="' + k + '" aria-pressed="' + (k === variant) + '">' + v + '</button>',
+              '<button data-variant="' +
+              k +
+              '" aria-pressed="' +
+              (k === variant) +
+              '">' +
+              (k ? t('Abierto', 'Open') : t('Dirigido', 'Directed')) +
+              ' · ' +
+              v.slice(4) +
+              '</button>',
           )
           .join('') +
         '</div>';
@@ -208,18 +232,33 @@ function render() {
   i = [1, 2, 3, 4].includes(+parts[1]) ? +parts[1] : 0;
   step = [1, 2, 3].includes(+parts[2]) ? +parts[2] : 0;
   if (i === 4) variant = parts[3] === 'B' ? 1 : 0;
-  page=parts[1]==='talk' ? (Number.isInteger(+parts[2]) && +parts[2]>=1 && +parts[2]<=17? +parts[2]:1):0;
-  glossary=parts[1]==='labs';
-  if(page===16) variant=+(parts[3]==='B');
+  page =
+    parts[1] === 'talk'
+      ? Number.isInteger(+parts[2]) && +parts[2] >= 1 && +parts[2] <= 17
+        ? +parts[2]
+        : 1
+      : 0;
+  glossary = parts[1] === 'labs';
+  if (page === 16) variant = +(parts[3] === 'B');
   document.documentElement.lang = lang;
-  document.body.className=page?'presenting':i?'studying':glossary?'browsing':'landing';
+  document.body.className = page ? 'presenting' : i ? 'studying' : glossary ? 'browsing' : 'landing';
   $('dialog')?.close();
   $('#controls').innerHTML =
     '<a class="brand" href="' +
     url() +
-    '"><i></i><span>BCQuality <b>in Action</b></span></a><div class="links"><a href="'+
-    (i?sessionURL(caseSlide(i)):sessionURL())+'">'+(i?t('Volver a la presentación','Back to presentation'):t('Presentación','Presentation'))+'</a><a href="'+labIndex()+'">'+t('Laboratorios','Labs')+'</a>'+
-    (i||glossary?'<button id="export">'+t('Exportar notas','Export notes')+'</button>':ext(project,'GitHub'))+'</div><div class="switch">' +
+    '"><i></i><span>BCQuality <b>in Action</b></span></a><div class="links"><a href="' +
+    (i ? sessionURL(caseSlide(i)) : sessionURL()) +
+    '">' +
+    (i ? t('Volver a la presentación', 'Back to presentation') : t('Presentación', 'Presentation')) +
+    '</a><a href="' +
+    labIndex() +
+    '">' +
+    t('Laboratorios', 'Labs') +
+    '</a>' +
+    (i || glossary
+      ? '<button id="export">' + t('Exportar notas', 'Export notes') + '</button>'
+      : ext(project, 'GitHub')) +
+    '</div><div class="switch">' +
     ['es', 'en']
       .map(
         (x) =>
@@ -239,14 +278,22 @@ function render() {
     '</span>' +
     ext('https://github.com/microsoft/BCQuality', 'Microsoft BCQuality');
   $('#reader').innerHTML = page ? talk() : i ? chapter() : start();
-  document.title = $('h1').innerText.replace(/\s+/g,' ') + (page||i||glossary?' · BCQuality in Action':' · Barista');
+  document.title =
+    $('h1').innerText.replace(/\s+/g, ' ') +
+    (page || i || glossary ? ' · BCQuality in Action' : ' · Barista');
   if (i && step === 1) {
     const k = labs[i - 1][lang].prompts[i === 4 ? variant : 0].stem;
-    const cue = $('#cue'), v = $('video'),
+    const cue = $('#cue'),
+      v = $('video'),
       update = () => {
         const c = cues[k].filter((row) => row[0] <= v.currentTime).at(-1);
         cue.textContent = c[lang === 'es' ? 1 : 2];
       };
+    $('#toVideo').onclick = (e) => {
+      e.preventDefault();
+      v.focus();
+      v.scrollIntoView({ block: 'center' });
+    };
     v.ontimeupdate = update;
     v.onseeked = update;
     update();
@@ -257,6 +304,64 @@ function render() {
   if (i && innerWidth <= 900)
     $('aside [aria-current=true]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
+function grid(rows, caption) {
+  if (!rows) return '';
+  const line = (r, tag) =>
+    '<tr>' +
+    r
+      .map((v, j) => '<' + tag + (tag === 'th' ? ' scope="col"' : '') + '>' + esc(v) + '</' + tag + '>')
+      .join('') +
+    '</tr>';
+  return (
+    '<div class="rows" tabindex="0"><table><caption>' +
+    caption +
+    '</caption><thead>' +
+    line(rows[0], 'th') +
+    '</thead><tbody>' +
+    rows
+      .slice(1)
+      .map((r) => line(r, 'td'))
+      .join('') +
+    '</tbody></table></div>'
+  );
+}
+function evidenceLinks(a) {
+  return (
+    '<div class="evidence">' +
+    ext(a.article, t('Artículo de ', 'Article · ') + a.area) +
+    (a.id === '03' ? window.BRI.evidence.map(([label, href]) => ext(href, label)).join('') : '') +
+    '</div>'
+  );
+}
+function segmentButtons(id) {
+  const list = window.BRI.moments[id];
+  return (
+    '<div class="moments"><strong>' +
+    t('Saltar y pausar', 'Jump and pause') +
+    '</strong>' +
+    list
+      .map(
+        (row) =>
+          '<button data-moment="' +
+          row[0] +
+          '"><time>' +
+          new Date(row[0] * 1000).toISOString().slice(14, 19) +
+          '</time> ' +
+          esc(row[lang === 'es' ? 1 : 2]) +
+          '</button>',
+      )
+      .join('') +
+    '</div>'
+  );
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-moment]');
+  if (!b) return;
+  const player = b.closest('dialog,article').querySelector('video');
+  player.pause();
+  player.currentTime = +b.dataset.moment;
+  player.scrollIntoView({ block: 'nearest' });
+});
 function chapter() {
   const a = labs[i - 1],
     l = a[lang],
@@ -275,8 +380,10 @@ function chapter() {
       flow(l.flow) +
       '<div class="evidence">' +
       ext(a.contract, a.skill) +
-      ext(a.article, t('Artículo de ', 'Article · ') + a.area) +
-      '</div>';
+      '</div><p>' +
+      l.basis +
+      '</p>' +
+      evidenceLinks(a);
     if (i === 4)
       body +=
         '<p>' +
@@ -298,6 +405,11 @@ function chapter() {
       l.demo +
       '</p>' +
       options(l) +
+      '<p class="lead">' +
+      l.focus +
+      '</p><p><button id="toVideo">' +
+      t('Ir al vídeo', 'Jump to recording') +
+      '</button></p>' +
       (l.plan ? documentBlock('1 · plan.md', l.plan, true) : '') +
       documentBlock(l.plan ? '2 · ticket.md' : 'ticket.md', l.ticket, !l.plan);
     if (i === 3) body += '<pre>' + esc(window.BRI.diff) + '</pre>';
@@ -323,28 +435,48 @@ function chapter() {
         'Terminal original en castellano. La guía resume los pasos.',
         'Original Spanish terminal. The English guide below the video follows the key steps.',
       ) +
-      '</p><video preload="metadata" playsinline controls src="recordings/BRI-' +
+      '</p><video id="movie" preload="metadata" playsinline controls src="recordings/BRI-' +
       stem +
-      '.mp4"></video><div id="cue" class="watch"></div><details><summary>' +
+      '.mp4"></video><div id="cue" class="watch"></div>' +
+      segmentButtons(stem) +
+      '<p>' +
+      l.basis +
+      '</p>' +
+      evidenceLinks(a) +
+      '<details><summary>' +
       t('Qué ocurrió en el ensayo', 'What happened in the recording') +
       '</summary><p>' +
       l.observe +
       '</p></details>';
   } else if (step === 2) {
     body =
-      '<h2>' +
-      t('Pregunta de control', 'Checkpoint') +
+      '<p>' +
+      l.transfer +
+      '</p>' +
+      (i === 2 ? documentBlock('Add Comment · plan.md', l.plan, false) : '') +
+      '<details class="evidenceHelp"><summary>' +
+      t('Consultar la evidencia del caso', 'Check the case evidence') +
+      '</summary><p>' +
+      l.basis +
+      '</p>' +
+      evidenceLinks(a) +
+      a.refs
+        .filter((r, j) => [[0, 1, 2, 8], [0, 2, 3, 4, 5], [0], [0, 3]][i - 1].includes(j))
+        .map((r) => file(r))
+        .join('') +
+      '</details><h2>' +
+      t('De la demo al ejercicio', 'From demo to exercise') +
       '</h2><p>' +
-      l.quiz[0] +
+      l.checkpoint[0] +
       '</p><div class="quiz">' +
-      l.quiz
+      l.checkpoint
         .slice(1, 3)
         .map(
           (ans, j) =>
             '<button data-answer="' +
             j +
             '" aria-pressed="' +
-            (s.answer === j) +
+            (s.quizVersion === 2 && s.answer === j) +
             '">' +
             'AB'[j] +
             ' · ' +
@@ -357,12 +489,18 @@ function chapter() {
       '</h2><p>' +
       l.task +
       '</p>' +
+      grid(l.fixture, t('Datos de partida ficticios', 'Fictional starting data')) +
+      (i === 3 ? '<pre class="wrap">' + esc(window.BRI.diff) + '</pre>' : '') +
       (l.extra ? file(l.extra, true) : '') +
       '<ol>' +
       l.steps.map((x) => '<li>' + x + '</li>').join('') +
       '</ol><p>' +
       l.output +
-      '</p><label for="notes">' +
+      '</p><details><summary>' +
+      t('Para profundizar · opcional', 'Go further · optional') +
+      '</summary><p>' +
+      l.depth +
+      '</p></details><label for="notes">' +
       t('Tu propuesta', 'Your proposal') +
       '</label><textarea id="notes" placeholder="' +
       t('Decisión, fuente, línea y prueba pendiente…', 'Decision, source, line and pending test…') +
@@ -371,6 +509,10 @@ function chapter() {
       '</textarea><p class="fine" id="saveInfo"></p>';
   } else {
     body =
+      '<p>' +
+      l.task +
+      '</p>' +
+      grid(l.fixture, t('Datos de partida', 'Starting data')) +
       '<h2>' +
       t('Revisa tu propuesta', 'Review your work') +
       '</h2><p>' +
@@ -392,7 +534,15 @@ function chapter() {
       '<details><summary>' +
       t('Ver una solución razonada', 'Reveal a worked solution') +
       '</summary>' +
+      grid(l.matrix, t('Una posible respuesta', 'One possible answer')) +
       l.answer.map((x) => '<p>' + x + '</p>').join('') +
+      '<h3>' +
+      t('Para profundizar', 'Go further') +
+      '</h3><p>' +
+      l.depth +
+      '</p><p>' +
+      l.depthAnswer +
+      '</p>' +
       '</details><p><button id="finish"></button></p><p class="lead">' +
       l.bridge +
       '</p>';
@@ -420,8 +570,23 @@ function chapter() {
     l.title +
     '</h1>' +
     bar +
+    '<p class="study-context">' +
+    t(
+      'Barista gestiona incidencias de cafeteras en Business Central. En este laboratorio vas a ',
+      'Barista tracks coffee machine incidents in Business Central. In this lab you will ',
+    ) +
+    l.name.toLowerCase() +
+    ' · ' +
+    a.skill +
+    '</p>' +
     body +
-    (step===3?'<p><a href="'+sessionURL(caseSlide(i)+1)+'">'+t('Seguir con la presentación','Continue the presentation')+' →</a></p>':'')+
+    (step === 3
+      ? '<p><a href="' +
+        sessionURL(caseSlide(i) + 1) +
+        '">' +
+        t('Seguir con la presentación', 'Continue the presentation') +
+        ' →</a></p>'
+      : '') +
     '<div class="end"><a href="' +
     (step ? url(i, step - 1) : url()) +
     '">← ' +
@@ -444,13 +609,17 @@ function bindNotes() {
           'Notas locales compartidas entre idiomas. Exporta antes de cambiar de equipo.',
           'Local notes are shared across languages. Export before switching devices.',
         ));
+  if (s.quizVersion !== 2) {
+    s.answer = null;
+    s.quizVersion = 2;
+  }
   const feedback = () => {
     $('.feedback').textContent =
       s.answer == null
         ? ''
-        : (s.answer === l.quiz[3]
+        : (s.answer === l.checkpoint[3]
             ? t('Correcto. ', 'Correct. ')
-            : t('Revisa la evidencia. ', 'Check the evidence. ')) + l.quiz[4];
+            : t('Revisa la evidencia. ', 'Check the evidence. ')) + l.checkpoint[4];
   };
   info();
   feedback();
@@ -502,10 +671,13 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.lang) {
-    const next=location.hash.slice(1).split('/').slice(1);
-    location.hash=[b.dataset.lang,...next].join('/');
+    const next = location.hash.slice(1).split('/').slice(1);
+    location.hash = [b.dataset.lang, ...next].join('/');
   }
-  if (b.dataset.variant) location.hash = page ? sessionURL(page,lang,+b.dataset.variant) : url(i, step, lang, +b.dataset.variant);
+  if (b.dataset.variant)
+    location.hash = page
+      ? sessionURL(page, lang, +b.dataset.variant)
+      : url(i, step, lang, +b.dataset.variant);
   if (b.id === 'copy') {
     const value = labs[i - 1][lang].prompts[i === 4 ? variant : 0].prompt;
     try {

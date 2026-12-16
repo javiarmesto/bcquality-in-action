@@ -21,6 +21,8 @@ No account, paid assistant, server or sandbox is needed for the exercises. Budge
 
 Each lab goes from a rule to the source files, a recorded Copilot CLI run, a new problem and a worked solution. Try the checkpoint before reading the debrief. The five recordings retain their Spanish terminal output. The reader offers timed English and Spanish explanations. These cues summarise key steps. They are not verbatim translations.
 
+New to BCQuality? Start with the presentation. Experienced AL developers can jump to a case and try its optional challenge. Select a timestamp to pause the video on a claim you can check.
+
 ## Choose a way to work
 
 - **Offline.** Use the reader or the Markdown files. Write in the notebook and export Markdown before closing it. The browser may restrict storage for local files. The checkboxes record self-assessment only.

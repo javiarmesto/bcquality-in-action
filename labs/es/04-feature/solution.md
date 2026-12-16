@@ -2,11 +2,27 @@
 
 ## Una solución posible
 
-Una política posible mantiene a David como responsable mientras el relevo está abierto. Al resolver, la petición pasa a Cancelled. Al aceptar, el servidor relee los estados y comprueba identidad y autorización dentro de la transición. Un intento tardío debe informar de la resolución sin cambiar la asignación ni registrar una aceptación.
+| Inicio | Acción y condición | Relevo resultante | Responsable |
+| --- | --- | --- | --- |
+| Sin solicitud | David pide relevo | Pendiente | David |
+| Pendiente | Aceptación válida | Aceptado | Carmen |
+| Pendiente | David resuelve | Cancelado | David al cierre |
+| Cancelado | Aceptación tardía | Cancelado | Sin cambio |
+| Pendiente | Se agota el plazo | Escalado | David hasta sustitución |
 
-Si Carmen acepta primero, hay una aceptación y un cambio de responsable. La resolución posterior debe reevaluar los permisos y conservar el orden del historial. Si nadie responde, propondría un plazo y una escalada al supervisor. Soporte debe aprobar el plazo y la política. La guía de tablas dependientes solo ayuda a discutir el ciclo de vida de un posible historial. No decide la concurrencia.
+Política propuesta. La solicitud conserva a David como responsable y registra quién pide el cambio. Al confirmar, el servidor debe validar conjuntamente el estado vigente, la identidad y los permisos. Una segunda sesión no puede confirmar la misma transición.
 
-Respuesta a la pregunta de control · **A**. La asignación actual no modela una petición abierta con aceptación.
+Prueba 1. David resuelve primero. El relevo queda cancelado y se conserva la resolución. La aceptación tardía de Carmen informa del cambio. No reasigna ni crea un comentario de aceptación.
+
+Prueba 2. Carmen acepta primero. Se registra una aceptación y un cambio de técnico. En esta propuesta solo quien está a cargo puede resolver. Al releer la incidencia, el servidor rechaza la resolución de David y conserva la asignación a Carmen. Soporte debe confirmar esa política y el plazo para escalar un relevo sin respuesta.
+
+## Para profundizar
+
+¿Podría alguien eludir tu regla usando la acción de reasignación que ya existe? Explica dónde aplicarías la misma política y cómo probarías las dos rutas.
+
+Centraliza la condición en la lógica de negocio que autoriza el cambio. Intenta reasignar desde la acción existente con una petición pendiente y verifica que se aplique la misma decisión, o una excepción autorizada que deje rastro.
+
+Respuesta a la pregunta de control · **B**. Validar al técnico de destino y autorizar al usuario conectado son comprobaciones distintas. En B también hay que impedir una segunda aceptación.
 
 Evidencia · [BRIIncidentManagement.Codeunit.al · L33–50](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L33-L50) · [Data modeling](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/data-modeling/owning-table-must-delete-dependents-in-ondelete.md)
 

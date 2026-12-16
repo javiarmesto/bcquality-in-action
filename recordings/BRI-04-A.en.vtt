@@ -13,4 +13,7 @@ The team must decide who may accept and what history to retain.
 Checking that the technician is active does not identify the user clicking Accept.
 
 00:01:24.000 --> 00:01:33.000
-Proposed test. Bob tries first, then Carmen. Neither attempt has been run.
+The summary mixes current assignment with the proposed handover. Does an acceptance operation exist today?
+
+00:01:33.000 --> 00:01:42.000
+Correction. AssignIncident checks the target. Authorising the person accepting is a proposed change.

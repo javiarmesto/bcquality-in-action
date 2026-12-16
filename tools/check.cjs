@@ -24,7 +24,14 @@ console.log(run('tools/build.cjs', '--check'));
 const { labs } = require('../workshop/content.cjs'),
   cues = require('../workshop/cues.cjs');
 assert.equal(labs.length, 4);
-for (const f of ['workshop/workshop.js', 'workshop/data.js', 'workshop/session.js', 'workshop/deck.js', 'workshop/arcade.js']) execFileSync(process.execPath, ['--check', f]);
+for (const f of [
+  'workshop/workshop.js',
+  'workshop/data.js',
+  'workshop/session.js',
+  'workshop/deck.js',
+  'workshop/arcade.js',
+])
+  execFileSync(process.execPath, ['--check', f]);
 for (const f of ['Barista.code-workspace', '.vscode/tasks.json']) JSON.parse(read(f));
 for (let k = 0; k < 5; k++) assert(fs.statSync('workshop/art/' + k + '.webp').size > 1000);
 for (const [id, rows] of Object.entries(cues)) {
@@ -33,6 +40,11 @@ for (const [id, rows] of Object.entries(cues)) {
   fs.readSync(fd, buf);
   fs.closeSync(fd);
   assert.equal(buf.toString('ascii', 4, 8), 'ftyp');
+  const markers = require('../workshop/moments.cjs')[id];
+  assert(
+    markers.length >= 2 &&
+      markers.every(([sec, es, en], index) => sec > 0 && es && en && (!index || markers[index - 1][0] < sec)),
+  );
   assert(rows[0][0] === 0 && rows.every(([s, a, b], idx) => a && b && (!idx || s > rows[idx - 1][0])));
   for (const lang of ['en', 'es']) {
     const l = labs[Number(id.slice(0, 2)) - 1],
@@ -43,13 +55,22 @@ for (const [id, rows] of Object.entries(cues)) {
       assert(fs.existsSync(match[1].trim()), match[1]);
     assert(run('tools/lab.cjs', lang, id, 'demo').includes('BRI-' + l.id));
     assert.equal(obj.check.length, 3);
+    for (const key of ['focus', 'basis', 'depth', 'depthAnswer', 'transfer', 'observe'])
+      assert(obj[key]?.length > 40, id + ' ' + lang + ' ' + key);
+    assert([0, 1].includes(obj.checkpoint[3]) && obj.checkpoint[0] !== obj.quiz[0]);
+    for (const m of [obj.matrix, obj.fixture].filter(Boolean))
+      assert(m.every((row) => row.length === m[0].length));
+    assert(obj.matrix.length >= 4);
     assert([0, 1].includes(obj.quiz[3]));
     assert(read('recordings/BRI-' + id + '.' + lang + '.vtt').includes('WEBVTT'));
   }
 }
 const walk = (d) =>
   fs.readdirSync(d, { withFileTypes: true }).flatMap((f) => {
-    if (['.git', '.impeccable', '.preview', 'node_modules', '.local', 'answers', '.alpackages'].includes(f.name)) return [];
+    if (
+      ['.git', '.impeccable', '.preview', 'node_modules', '.local', 'answers', '.alpackages'].includes(f.name)
+    )
+      return [];
     const n = path.join(d, f.name);
     return f.isDirectory() ? walk(n) : [n];
   });

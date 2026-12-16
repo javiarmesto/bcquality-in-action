@@ -6,10 +6,10 @@ Ask each pair to open index.html. One participant defends a decision. Their part
 
 | Suggested time | Before the video | Pause and transition |
 | --- | --- | --- |
-| 01 · 15 min | What does “my” mean? What does “open” mean? | 01:09. Ask for a narrower question. Then investigate the unassigned cue. |
-| 02 · 20 min | Show step 4 alone. Would you approve the plan? | Wait before mentioning Cancel. At 01:19 ask what a row count could miss. |
-| 03 · 15 min | Has someone disclosed a key or proposed a field? | 00:32. Ask for evidence that the table is global. Play through the correction. |
-| 04 · 20 min | Vote A or B. What must the server validate? | A at 01:01 covers identity. B at 01:00 covers concurrency. Reverse commit order in the exercise. |
+| 01 · 15 min | What do “my” and “open” mean? | 01:14. Compare record IDs as well as counts. At 01:38 identify the limits of the citation. |
+| 02 · 20 min | Which defect would step 4 miss? | 01:20. Compare the Cancel requirement to the test. At 01:26 separate a partial review from an executed test. |
+| 03 · 15 min | What risk follows from the added field? | 00:35. Ask for evidence that the table is global. At 00:49 identify who supplied the evidence and at 00:56 what changed. |
+| 04 · 20 min | Who is responsible until acceptance? | A at 01:27 and 01:36 shows the summary and correction. B at 01:00 shows a proposed test. Reverse the order of operations in the exercise. |
 
 Before each transition, ask what the agent would need if the task changed. Knowledge takes a question. Planning needs a plan. Review needs code. Design starts with a need and leaves decisions open.
 

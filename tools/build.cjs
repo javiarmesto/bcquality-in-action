@@ -24,7 +24,23 @@ function extract([file, a, b]) {
   return { src, a, b, text: chunk.map((r) => r.slice(indent)).join('\n') };
 }
 const diff = read('labs/BRI-03.diff');
-const data = { labs: [], root, pilot, revision, cues, diff };
+const moments = require('../workshop/moments.cjs');
+const evidence = [
+  [
+    'DataPerCompany',
+    'https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/properties/devenv-datapercompany-property',
+  ],
+  [
+    'IsolatedStorage',
+    'https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-isolated-storage',
+  ],
+];
+const data = { labs: [], root, pilot, revision, cues, diff, moments, evidence };
+function table(rows) {
+  if (!rows) return '';
+  const row = (cells) => '| ' + cells.join(' | ') + ' |';
+  return [row(rows[0]), row(rows[0].map(() => '---')), ...rows.slice(1).map(row)].join('\n') + '\n\n';
+}
 for (const lab of labs) {
   const { id, slug, skill, contract, article, area } = lab;
   const refs = lab.refs.map(extract);
@@ -34,6 +50,11 @@ for (const lab of labs) {
       t = (a, b) => (es ? a : b),
       l = lab[lang],
       dir = 'labs/' + lang + '/' + slug;
+    const checkpoint = l.checkpoint;
+    const caseProof =
+      id === '03'
+        ? evidence.map(([label, href]) => '[' + label + '](' + href + ')').join(' · ') + '\n\n'
+        : '';
     const files = [dir + '/ticket.md'];
     if (id === '02') files.unshift(dir + '/plan.md');
     if (id === '03') files.push('labs/BRI-03.diff');
@@ -103,13 +124,19 @@ for (const lab of labs) {
       title +
       '\n\n' +
       head('Una solución posible', 'One possible solution') +
+      table(l.matrix) +
       l.answer.join('\n\n') +
+      '\n\n' +
+      head('Para profundizar', 'Go further') +
+      l.depth +
+      '\n\n' +
+      l.depthAnswer +
       '\n\n' +
       t('Respuesta a la pregunta de control', 'Checkpoint answer') +
       ' · **' +
-      'AB'[l.quiz[3]] +
+      'AB'[checkpoint[3]] +
       '**. ' +
-      l.quiz[4] +
+      checkpoint[4] +
       '\n\n' +
       t('Evidencia', 'Evidence') +
       ' · ' +
@@ -140,6 +167,19 @@ for (const lab of labs) {
           '.' +
           lang +
           '.vtt)',
+      )
+      .join('\n');
+    const pauseGuide = stems
+      .flatMap((stem) =>
+        moments[stem].map(
+          (r) =>
+            '- BRI-' +
+            stem +
+            ' · ' +
+            new Date(1000 * r[0]).toISOString().slice(14, 19) +
+            ' · ' +
+            r[es ? 1 : 2],
+        ),
       )
       .join('\n');
     const hook = t(
@@ -179,6 +219,16 @@ for (const lab of labs) {
       head('Demostración guiada', 'Guided demo') +
       l.demo +
       '\n\n' +
+      l.basis +
+      '\n\n' +
+      caseProof +
+      '**' +
+      t('Antes de reproducir', 'Before watching') +
+      '** · ' +
+      l.focus +
+      '\n\n' +
+      pauseGuide +
+      '\n\n' +
       (plan ? '[1 · Plan](plan.md) → ' : '') +
       '[' +
       t('Petición', 'Ticket') +
@@ -202,22 +252,30 @@ for (const lab of labs) {
       '</summary>\n\n' +
       l.observe +
       '\n\n</details>\n\n' +
-      head('Pregunta de control', 'Checkpoint') +
-      l.quiz[0] +
+      head('De la demo al ejercicio', 'From demo to exercise') +
+      l.transfer +
+      '\n\n' +
+      checkpoint[0] +
       '\n\n- A. ' +
-      l.quiz[1] +
+      checkpoint[1] +
       '\n- B. ' +
-      l.quiz[2] +
+      checkpoint[2] +
       '\n\n' +
       head('Tu ejercicio', 'Your exercise') +
       l.task +
       '\n\n' +
+      table(l.fixture) +
       (extra ? link(extra) + '\n\n' : '') +
       list(l.steps) +
       '\n\n**' +
       t('Entrega', 'Deliverable') +
       '** · ' +
       l.output +
+      '\n\n' +
+      '**' +
+      t('Para profundizar', 'Go further') +
+      '** · ' +
+      l.depth +
       '\n\n' +
       hook +
       ' [worksheet.md](worksheet.md).\n\n' +
@@ -234,9 +292,18 @@ for (const lab of labs) {
       '# ' +
         title +
         '\n\n' +
+        l.transfer +
+        '\n\n' +
+        l.task +
+        '\n\n' +
         l.output +
         '\n\n' +
+        table(l.fixture) +
         l.steps.map((v, i) => '## ' + (i + 1) + '. ' + v + '\n\n…').join('\n\n') +
+        '\n\n' +
+        t('Ampliación opcional', 'Optional challenge') +
+        ' · ' +
+        l.depth +
         '\n\n' +
         head('Fuente, línea y límites', 'Source, line and limits') +
         t(

@@ -7,4 +7,4 @@ Draft for review before development. Start on page 50913 with an existing incide
 3. Refresh the card on return so the Comments pane displays the new note. Keep the link by incident number.
 4. Build the extension. In a test company, open “Grinder not working” as the workshop user, enter “Customer waiting for the spare part” and confirm. Check the note appears and remains visible after reopening the card.
 
-The change is ready when an agent can record a call without leaving the card.
+The change is ready when a technician can record a call without leaving the card.

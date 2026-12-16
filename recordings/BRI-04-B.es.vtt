@@ -7,7 +7,10 @@ Dos técnicos ven el mismo relevo abierto en sesiones distintas.
 La interfaz puede estar desactualizada. ¿Qué debe releer el servidor?
 
 00:00:37.000 --> 00:00:46.000
-Una única aceptación válida. ¿Qué debe ver la otra sesión?
+Mientras lee el proyecto, piensa qué pasaría si las dos sesiones vieran el estado Pendiente.
+
+00:00:51.000 --> 00:01:00.000
+El diseño propone una petición abierta. ¿Qué debe comprobar la segunda sesión al confirmar?
 
 00:01:00.000 --> 00:01:05.000
 Prueba propuesta con dos sesiones coordinadas, una asignación y un comentario.

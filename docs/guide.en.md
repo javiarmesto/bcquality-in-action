@@ -4,7 +4,7 @@
 
 BCQuality is an open Microsoft project for Business Central development knowledge and reusable instructions for applying it. A team can check a change against the same source even when it switches assistants.
 
-Imagine someone asks you to add DataClassification to a FlowField. Its value is calculated when read. The [Privacy article](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/privacy/flowfield-flowfilter-classification-systemmetadata.md) explains that the platform automatically classifies FlowFields and FlowFilters as SystemMetadata. Check FieldClass before requesting a fix. The stored data behind the calculation still deserves a separate review.
+Imagine someone asks you to add DataClassification to a FlowField. In Barista one such calculated field counts incidents. The [Privacy article](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/privacy/flowfield-flowfilter-classification-systemmetadata.md) explains that the platform automatically classifies FlowFields and FlowFilters as SystemMetadata. Check FieldClass before requesting a fix. The stored data behind the calculation still deserves a separate review.
 
 ## Who does what
 

@@ -19,6 +19,8 @@ Puedes completar el taller sin cuenta, suscripción, servidor ni sandbox. Reserv
 | [03 · Review](labs/es/03-review/README.md) · 15 min | Cómo cuestionar un campo para credenciales | Un comentario de PR y una prueba de aislamiento entre empresas |
 | [04 · Feature Design](labs/es/04-feature/README.md) · 20 min | Dos formas de entregar una incidencia al cambiar de turno | Una tabla de estados y dos pruebas con una pantalla desactualizada |
 
+Si empiezas desde cero, abre la presentación y sigue las preguntas. Si ya desarrollas en AL, entra directamente en un caso y prueba la ampliación opcional. Al pulsar una marca de tiempo, el vídeo se detiene en la afirmación que debes comprobar.
+
 En cada laboratorio encontrarás una definición, el código, una grabación de Copilot CLI, un problema nuevo y una solución razonada. Contesta la pregunta de control antes de abrir la solución. Las cinco grabaciones conservan el terminal en castellano. La guía sincronizada resume las decisiones en inglés y castellano.
 
 ## Elige cómo trabajar

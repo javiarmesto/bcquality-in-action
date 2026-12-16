@@ -1,18 +1,31 @@
 # BRI-01 · What does “My Open Incidents” count?
 
-A four-row comparison and a navigation test. Label conclusions as article, AL reading or pending verification.
+The demo traced My Open Incidents. We read the formula to identify qualifying records. The Privacy article answered a different question about calculated field classification. Apply that distinction to a second cue.
 
-## 1. Construct four cases. Use unassigned New, unassigned Pending Internal, assigned New and unassigned Closed.
+Apply the same reasoning to Unassigned Incidents. Support wants unassigned incidents in New, In Progress, Pending Customer or Pending Internal. Work only with these four fictional records.
+
+Four justified predictions, two totals and one proposed drill-down test.
+
+| ID | Status | Assigned To |
+| --- | --- | --- |
+| U1 | New | Blank |
+| U2 | Pending Internal | Blank |
+| U3 | New | T01 |
+| U4 | Closed | Blank |
+
+## 1. Add two columns per ID. Apply the Support requirement before reading AL. Then apply both formula conditions.
 
 …
 
-## 2. For each row, predict whether Support expects it and whether the formula includes it. Point to the line that explains any difference.
+## 2. Predict both totals and cite the line behind each mismatch.
 
 …
 
-## 3. Design a drill-down check. Compare the incident IDs behind the count with those in the list. State what remains unverified.
+## 3. The cue displays a number. Predict which IDs should appear when it opens and describe how to compare the list with your predicted rows.
 
 …
+
+Optional challenge · Two users get equal counts. Can you construct two different sets of IDs that show why the matching totals alone cannot prove the filter is missing?
 
 ## Source, line and limits
 
@@ -22,6 +35,6 @@ AL file and line ·
 
 Still to verify ·
 
-- [ ] I considered status and assignment separately.
-- [ ] I can point to the condition that excludes a valid row.
-- [ ] I did not report a runtime result based only on static analysis.
+- [ ] I checked status and assignment separately.
+- [ ] I cited the condition excluding a row Support expects.
+- [ ] I distinguish a prediction from observed Business Central behaviour.

@@ -1,18 +1,31 @@
 # BRI-01 · ¿Qué cuenta «Mis incidencias abiertas»?
 
-Una tabla de cuatro filas y una prueba de navegación. Etiqueta cada conclusión como artículo, lectura de AL o prueba pendiente.
+La demo investigaba «Mis incidencias abiertas». Para averiguar qué registros entran leímos la fórmula. El artículo de Privacy respondía a otra pregunta, cómo se clasifican los campos calculados. Ahora vas a aplicar esa distinción a un segundo contador.
 
-## 1. Construye cuatro casos con estado y técnico. Incluye New sin asignar, Pending Internal sin asignar, New asignada y Closed sin asignar.
+Aplica la misma lectura a Unassigned Incidents. Para Soporte deben contar las incidencias sin técnico en New, In Progress, Pending Customer o Pending Internal. Trabaja solo con las cuatro filas de abajo. Cada una tiene un identificador ficticio.
+
+Cuatro predicciones justificadas, dos totales y una prueba de navegación pendiente.
+
+| ID | Estado | Assigned To |
+| --- | --- | --- |
+| U1 | New | Vacío |
+| U2 | Pending Internal | Vacío |
+| U3 | New | T01 |
+| U4 | Closed | Vacío |
+
+## 1. Anota dos columnas por ID. Primero aplica el requisito de Soporte sin mirar AL. Luego aplica las dos condiciones de la fórmula.
 
 …
 
-## 2. Para cada caso indica si lo espera Soporte y si lo cuenta hoy la fórmula. Señala la línea que explica la diferencia.
+## 2. Predice el total de cada columna y cita la línea que explica cada desacuerdo.
 
 …
 
-## 3. Diseña la comprobación al abrir el indicador. Compara los identificadores de la lista con los del contador y explica qué no has verificado.
+## 3. El contador solo muestra una cifra. Predice qué IDs deberían aparecer al pulsarlo y cómo compararías esa lista con las filas que calculaste.
 
 …
+
+Ampliación opcional · Dos usuarios obtienen el mismo total. ¿Cómo demostrarías con dos conjuntos de IDs diferentes que esa coincidencia no basta para deducir que falta el filtro?
 
 ## Fuente, línea y límites
 
@@ -22,6 +35,6 @@ Archivo AL y línea ·
 
 Lo que falta comprobar ·
 
-- [ ] Distingo el estado del técnico.
-- [ ] Puedo citar la condición que excluye un registro válido.
-- [ ] No atribuyo un resultado de sesión a una lectura estática.
+- [ ] He evaluado estado y asignación por separado.
+- [ ] He citado la condición que excluye una fila que Soporte necesita.
+- [ ] Distingo una predicción de una lista observada en Business Central.
